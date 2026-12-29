@@ -55,7 +55,7 @@ else:
 
 print("Attempting to add a new racer.")
 try:
-    event.add_racer(Racer("Bob",heat_name='engineer'))
+    event.add_racer(Racer(name="Bob", heat_name='engineer'))
 except Exception:
     print("Fail")
     raise
@@ -160,7 +160,7 @@ event.print_plan_yaml(file_name="test_plan.yaml")
 print("Read test_plan.yaml.")
 
 print("creating a new event from the plan we just saved.")
-event2 = Event(event_file="test_plan.yaml")
+event2 = Event(event_file="test_plan.yaml", log_file=log_file)
 
 print("That worked.")
 
