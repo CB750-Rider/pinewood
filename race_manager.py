@@ -869,20 +869,9 @@ def show_results():
     for li in range(rm_gui.n_lanes):
         race_count[li] = updated_counts[li]
 
-    # Find which lanes were 1st, 2nd, 3rd, and 4th
-    ranks = np.argsort(race_count)
-    place = 0
-    # TODO We need to handle ties.
-    for i in range(rm_gui.event.n_lanes):
-        if race_count[ranks[i]] <= 0:
-            placements[ranks[i]] = -1
-        elif rm_gui.event.current_race.is_empty[ranks[i]]:
-            placements[ranks[i]] = -1
-        elif race_count[ranks[i]] == 0:
-            placements[ranks[i]] = -1
-        else:
-            placements[ranks[i]] = place
-            place += 1
+    # The display uses zero-based places and -1 for lanes without a finish.
+    times = [count / rm_gui.clock_rate for count in race_count]
+    placements[:] = (rm_gui.event.current_race.get_placements(times) - 1).tolist()
     rm_gui.update_race_display(new_race=False)
 
 

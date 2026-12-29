@@ -332,7 +332,15 @@ class Race:
         # was accepted or -1 if none have been.
 
     def get_placements(self, times):
-        return np.argsort(times) + 1
+        """Return one-based places in lane order, or zero for lanes without a finish."""
+        times = np.asarray(times)
+        finished = (times > 0) & np.logical_not(self.is_empty)
+        places = np.zeros(len(times), dtype=int)
+        # Rank distinct times at the same precision as the race display (1, 1, 2).
+        finish_times = [round(float(t), 3) for t in times[finished]]
+        _, ranks = np.unique(finish_times, return_inverse=True)
+        places[finished] = ranks + 1
+        return places
 
     def save_results(self, race_number, race_times, counts):
         # Post results to the current race number
